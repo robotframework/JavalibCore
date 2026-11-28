@@ -1,6 +1,14 @@
 name: Java CI
 
-on: [push, pull_request]
+on:
+  push:
+    branches:
+      - develop
+    tags:
+      - '*'
+  pull_request:
+    branches:
+      - develop
 
 jobs:
   build_and_test:
@@ -40,7 +48,8 @@ jobs:
         server-password-env-var: CENTRAL_PASSWORD
         gpg-private-key: ${{ secrets.gpg_private_key }}
         gpg-passphrase-env-var: MAVEN_GPG_PASSPHRASE
-
+    - name: Debug GPG keys
+      run: gpg --list-keys
     - name: Release Maven package
       run: mvn --batch-mode -Pdeploy deploy -DskipTests --file pom.xml
       env:

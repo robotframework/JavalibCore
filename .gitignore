@@ -14,3 +14,5 @@
 /target with spaces
 /target
 *.class
+
+node_modules
